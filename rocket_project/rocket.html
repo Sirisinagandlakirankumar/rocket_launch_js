@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocket Launch</title>
+</head>
+
+<body>
+
+    <h1 id="head">ROCKET LAUNCHING</h1>
+
+    <img id="img" src="photo/image.jpg"
+         alt="Rocket" width="300" height="300">
+
+    <h1 id="timer">Rocket Launching in just 10 seconds</h1>
+
+    <video id="video"
+           src="video/video.mp4"
+           width="500"
+           autoplay
+           muted
+           playsinline
+           preload="auto"
+           style="display: none;">
+    </video>
+
+    <script>
+
+        let head = document.getElementById("head");
+        let img = document.getElementById("img");
+        let timer = document.getElementById("timer");
+        let vd = document.getElementById("video");
+
+        let count = 10;
+
+        let time = setInterval(() => {
+
+            count--;
+
+            timer.textContent =
+                "Rocket Launching in just " + count + " seconds";
+
+            if (count === 0) {
+
+                clearInterval(time);
+
+                head.textContent = "ROCKET LAUNCHED!";
+
+                img.style.display = "none";
+                timer.style.display = "none";
+
+                vd.style.display = "block";
+
+                vd.play().catch(error => {
+                    console.log("Video playback error:", error);
+                });
+
+            }
+
+        }, 1000);
+
+    </script>
+
+</body>
+</html>
